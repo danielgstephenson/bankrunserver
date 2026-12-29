@@ -201,6 +201,18 @@ textarea {
   font-size: 5vmin;
 }
 
+#surveyDiv {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 2vmin;
+  width: 100vmin;
+  height: 100vmin;
+  font-size: 5vmin;
+}
+
 .questionDiv {
   display: flex;
   flex-direction: column;
@@ -221,16 +233,94 @@ textarea {
   gap: 10vmin;
 }
 
+.inputRow {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+}
+
 .answerButton {
-  width: 20vmin;
+  width: 25vmin;
   height: 10vmin;
   border-radius: 1.5vmin;
   text-align: center;
 }
 
+.dollar::before {
+  content: '$';
+}
+
+.radioGroup {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3vmin;
+}
+
+.radioLabel {
+  display: flex;
+  align-items: center;
+  gap: 2vmin;
+}
+
+.radioLabel input[type='radio'] {
+  width: 5vmin;
+  height: 5vmin;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.scale {
+  display: flex;
+  flex-direction: column;
+  gap: 3vmin;
+  width: 100%;
+  font-size: 4vmin;
+}
+
+.scaleAnchors {
+  display: flex;
+  justify-content: space-between;
+}
+
+.scaleAnchors div {
+  width: 30vmin;
+}
+
+.scaleAnchors div:last-child {
+  text-align: right;
+}
+
+.scaleRow {
+  display: flex;
+  justify-content: space-between;
+}
+
+.scaleLabel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1vmin;
+  width: 5vmin;
+}
+
+.scaleLabel input[type='radio'] {
+  width: 5vmin;
+  height: 5vmin;
+  margin: 0;
+}
+
 .questionErrorDiv {
   color: red;
   text-align: center;
+  padding: 2vmin;
+  height: 15vmin;
+}
+
+.questionCorrectDiv {
+  color: green;
+  text-align: left;
   padding: 2vmin;
   height: 15vmin;
 }

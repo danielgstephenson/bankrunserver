@@ -32,6 +32,10 @@ export class OutcomePlot {
     this.withdrawLabels.push(el(withdrawRow, 'div', { className: 'plotLabel', textContent: '10 Withdrew' }))
     this.withdrawLabels.push(el(withdrawRow, 'div', { className: 'plotLabel', textContent: '10 Withdrew' }))
     this.withdrawLabels.push(el(withdrawRow, 'div', { className: 'plotLabel', textContent: '10 Withdrew' }))
+    this.withdrawLabels.forEach(withdrawLabel => {
+      withdrawLabel.style.color = 'hsl(0, 100%, 44%)'
+      withdrawLabel.style.fontWeight = 'bold'
+    })
     const earnRow = el(this.div, 'div', { className: 'plotRow' })
     this.earnLabels.push(el(earnRow, 'div', { className: 'plotLabel', textContent: 'Earned $10.00' }))
     this.earnLabels.push(el(earnRow, 'div', { className: 'plotLabel', textContent: 'Earned $10.00' }))

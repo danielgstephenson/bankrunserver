@@ -11,6 +11,9 @@ export class Participant {
   informed = false
   action = 3
   payoffHistory: number[] = []
+  survey: string[] = []
+  step = 1
+  payment = 0
 
   constructor(session: Session, id: string) {
     this.session = session
@@ -26,6 +29,8 @@ export class Participant {
       ready: this.ready,
       action: this.action,
       joined: this.socket != null,
+      step: this.step,
+      payment: this.payment,
     }
   }
 }

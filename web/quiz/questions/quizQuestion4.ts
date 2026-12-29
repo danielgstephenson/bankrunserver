@@ -1,10 +1,10 @@
 import { getPayVec } from '../../../shared/payoff.js'
 import type { SessionSummary } from '../../../shared/summary.js'
 import { el } from '../../builder.js'
-import { Question } from '../question.js'
+import { QuizQuestion } from '../quizQuestion.js'
 import type { Quiz } from '../quiz.js'
 
-export class Question4 extends Question {
+export class QuizQuestion4 extends QuizQuestion {
   input: HTMLInputElement
   errorDiv: HTMLDivElement
   errorOpacity = 0
@@ -23,9 +23,9 @@ export class Question4 extends Question {
     const button = el(this.div, 'button', { textContent: 'Submit', className: 'answerButton' })
     button.onclick = () => this.submit()
     this.errorDiv = el(this.div, 'div', { className: 'questionErrorDiv' })
-    this.errorDiv.innerHTML = 'Incorrect <br> Please try again'
+    this.errorDiv.innerHTML = 'Incorrect <br> Please try again <br> Raise your hand if you need help'
     setInterval(() => {
-      this.errorOpacity *= 0.95
+      this.errorOpacity *= 0.99
       this.errorDiv.style.opacity = `${this.errorOpacity}`
     }, 100)
   }
@@ -43,6 +43,7 @@ export class Question4 extends Question {
     console.log('correctAnswer', this.correctAnswer)
     if (answer === this.correctAnswer) {
       this.quiz.questionId += 1
+      this.quiz.client.step()
     } else {
       this.error()
     }

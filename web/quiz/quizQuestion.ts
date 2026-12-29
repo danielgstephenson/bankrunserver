@@ -2,7 +2,7 @@ import type { SessionSummary } from '../../shared/summary.js'
 import { el } from '../builder.js'
 import type { Quiz } from './quiz.js'
 
-export class Question {
+export class QuizQuestion {
   quiz: Quiz
   div: HTMLDivElement
   id: number
@@ -10,7 +10,7 @@ export class Question {
   constructor(quiz: Quiz, id: number) {
     this.quiz = quiz
     this.id = id
-    this.div = el(this.quiz.div, 'div', { id: `questionDiv${this.id}`, className: 'questionDiv' })
+    this.div = el(this.quiz.div, 'div', { id: `quizQuestion${this.id}`, className: 'questionDiv' })
     this.quiz.questions.push(this)
   }
 

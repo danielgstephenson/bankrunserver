@@ -7,12 +7,14 @@ import { Decision } from './decision.js'
 import { Complete } from './complete.js'
 import { Instructions } from './instructions.js'
 import { PracticeComplete } from './practiceComplete.js'
+import { Survey } from './survey/survey.js'
 
 export class Client {
   socket = io()
   join = new Join(this)
   instructions = new Instructions(this)
   quiz = new Quiz(this)
+  survey = new Survey(this)
   practiceComplete = new PracticeComplete(this)
   decision = new Decision(this)
   complete = new Complete(this)
@@ -32,6 +34,7 @@ export class Client {
       this.checkToken(summary.token)
       this.instructions.update(summary)
       this.quiz.update(summary)
+      this.survey.update(summary)
       this.decision.update(summary)
       this.practiceComplete.update(summary)
       this.complete.update(summary)
@@ -42,6 +45,10 @@ export class Client {
       console.log('joined', id)
       document.title = `Client ${id}`
     })
+  }
+
+  step(): void {
+    this.socket.emit('step', this.id)
   }
 
   checkToken(token: string): void {

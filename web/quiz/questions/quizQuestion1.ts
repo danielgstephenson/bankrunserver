@@ -1,15 +1,15 @@
 import { el } from '../../builder.js'
-import { Question } from '../question.js'
+import { QuizQuestion } from '../quizQuestion.js'
 import type { Quiz } from '../quiz.js'
 
-export class Question6 extends Question {
+export class QuizQuestion1 extends QuizQuestion {
   errorDiv: HTMLDivElement
   errorOpacity = 0
 
   constructor(quiz: Quiz) {
-    super(quiz, 6)
+    super(quiz, 1)
     const textBox = el(this.div, 'div')
-    textBox.innerText = 'If a creditor withdraws, do they always earn more by withdrawing in stage 1 than withdrawing in stage 2?'
+    textBox.innerText = 'Will the same group of 10 investors be matched together in each period?'
     const answerRow = el(this.div, 'div', { className: 'answerRow' })
     const yesButton = el(answerRow, 'button', { textContent: 'Yes', className: 'answerButton' })
     yesButton.onclick = () => this.yes()
@@ -24,14 +24,12 @@ export class Question6 extends Question {
   }
 
   yes(): void {
-    this.error()
+    this.quiz.questionId += 1
+    this.quiz.client.step()
   }
 
   no(): void {
-    const socket = this.quiz.client.socket
-    const id = this.quiz.client.id
-    socket.emit('quizComplete', id)
-    this.quiz.questionId += 1
+    this.error()
   }
 
   error(): void {

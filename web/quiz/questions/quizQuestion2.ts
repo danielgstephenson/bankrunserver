@@ -1,17 +1,17 @@
 import type { SessionSummary } from '../../../shared/summary.js'
 import { el } from '../../builder.js'
-import { Question } from '../question.js'
+import { QuizQuestion } from '../quizQuestion.js'
 import type { Quiz } from '../quiz.js'
 
-export class Question3 extends Question {
+export class QuizQuestion2 extends QuizQuestion {
   errorDiv: HTMLDivElement
   errorOpacity = 0
   theta = 0.5
 
   constructor(quiz: Quiz) {
-    super(quiz, 3)
+    super(quiz, 2)
     const textBox = el(this.div, 'div')
-    textBox.innerText = 'Prior to Stage 1, will the period’s investment quality be revealed to 5 creditors?'
+    textBox.innerText = 'Is the investment quality equally likely to be High or Low in each period?'
     const answerRow = el(this.div, 'div', { className: 'answerRow' })
     const yesButton = el(answerRow, 'button', { textContent: 'Yes', className: 'answerButton' })
     yesButton.onclick = () => this.yes()
@@ -31,11 +31,21 @@ export class Question3 extends Question {
   }
 
   yes(): void {
-    this.error()
+    if (this.theta === 0.5) {
+      this.quiz.questionId += 1
+      this.quiz.client.step()
+    } else {
+      this.error()
+    }
   }
 
   no(): void {
-    this.quiz.questionId += 1
+    if (this.theta === 0.5) {
+      this.error()
+    } else {
+      this.quiz.questionId += 1
+      this.quiz.client.step()
+    }
   }
 
   error(): void {

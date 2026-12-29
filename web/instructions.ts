@@ -8,7 +8,7 @@ export class Instructions {
 
   constructor(client: Client) {
     this.client = client
-    this.div = el(document.body, 'div', { id: 'instructionsDiv', innerText: 'Instructions' })
+    this.div = el(document.body, 'div', { id: 'instructionsDiv', innerText: 'Please Wait' })
   }
 
   update(summary: SessionSummary): void {

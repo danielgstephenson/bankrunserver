@@ -7,6 +7,8 @@ export interface ParticipantSummary {
   action: number
   informed: boolean
   joined: boolean
+  step: number
+  payment: number
 }
 
 export interface SessionSummary {
@@ -19,6 +21,11 @@ export interface SessionSummary {
   quality: string
   participants: ParticipantSummary[]
   games: GameSummary[]
+}
+
+export interface SurveySummary {
+  id: string
+  answers: string[]
 }
 
 export interface GameSummary {

@@ -5,13 +5,13 @@ import { type IOServer } from './server.js'
 import { Participant } from './participant.js'
 import { range, shuffle } from '../shared/math.js'
 import { once } from 'node:events'
-import type { SessionSummary } from '../shared/summary.js'
+import type { SessionSummary, SurveySummary } from '../shared/summary.js'
 import { treatment1, treatments } from '../shared/treatment.js'
 import { Game } from './game.js'
 import { gameCount, maxPeriod, maxPracticePeriod, participantCount, playerCount } from '../shared/parameters.js'
 import { getPayVec } from '../shared/payoff.js'
 import { getDateString } from './dateString.js'
-import { DecisionWriter, PaymentWriter, TreatmentWriter } from './writer.js'
+import { DecisionWriter, PaymentWriter, SurveyWriter, TreatmentWriter } from './writer.js'
 
 export class Session {
   token = `${Math.random()}`
@@ -20,6 +20,7 @@ export class Session {
   treatmentWriter: TreatmentWriter
   decisionWriter: DecisionWriter
   paymentWriter: PaymentWriter
+  surveyWriter: SurveyWriter
   app: Express
   io: IOServer
   treatment = treatment1
@@ -37,6 +38,7 @@ export class Session {
     this.treatmentWriter = new TreatmentWriter(this)
     this.decisionWriter = new DecisionWriter(this)
     this.paymentWriter = new PaymentWriter(this)
+    this.surveyWriter = new SurveyWriter(this)
     this.app = express()
     this.io = makeServer(this.app)
     range(1, participantCount).forEach(i => new Participant(this, `${i}`))
@@ -74,12 +76,18 @@ export class Session {
         this.setupGames()
         this.practice = true
         this.state = 'game'
+        this.participants.forEach(p => {
+          p.step = 1
+        })
       })
       socket.on('beginGame', _ => {
         this.setupGames()
         this.practice = false
         this.state = 'game'
         this.treatmentWriter.write()
+        this.participants.forEach(p => {
+          p.step = 1
+        })
       })
       socket.on('quizComplete', (id: string) => {
         const participant = this.participants.get(id)
@@ -91,16 +99,30 @@ export class Session {
         if (participant == null) return
         participant.action = this.stage
         participant.ready = true
+        participant.step = this.stage + 1
       })
       socket.on('hold', (id: string) => {
         const participant = this.participants.get(id)
         if (participant == null) return
         participant.ready = true
+        participant.step = this.stage + 1
       })
       socket.on('continue', (id: string) => {
         const participant = this.participants.get(id)
         if (participant == null) return
         participant.ready = true
+        participant.step = this.stage + 1
+      })
+      socket.on('survey', (survey: SurveySummary) => {
+        const participant = this.participants.get(survey.id)
+        if (participant == null) return
+        participant.survey = survey.answers
+        this.surveyWriter.write(participant)
+      })
+      socket.on('step', (id: string) => {
+        const participant = this.participants.get(id)
+        if (participant == null) return
+        participant.step += 1
       })
     })
   }
@@ -163,7 +185,7 @@ export class Session {
       return
     }
     if (!this.practice && this.period >= maxPeriod) {
-      this.state = 'complete'
+      this.state = 'survey'
       this.stage = 3
       this.paymentWriter.write()
       return
@@ -173,6 +195,7 @@ export class Session {
     this.participants.forEach(p => {
       p.ready = false
       p.action = 3
+      p.step = 1
     })
   }
 

@@ -14,12 +14,18 @@ export class Table {
   update(summary: SessionSummary): void {
     this.div.innerHTML = ''
     el(this.div, 'div', { className: 'gridCell header', textContent: 'id' })
+    el(this.div, 'div', { className: 'gridCell header', textContent: 'payment' })
     el(this.div, 'div', { className: 'gridCell header', textContent: 'join' })
     el(this.div, 'div', { className: 'gridCell header', textContent: 'ready' })
+    el(this.div, 'div', { className: 'gridCell header', textContent: 'step' })
+
     summary.participants.forEach(p => {
+      const paymentString = p.payment === 0 ? '' : p.payment.toFixed(2)
       el(this.div, 'div', { className: 'gridCell', textContent: `${p.id}` })
+      el(this.div, 'div', { className: 'gridCell', textContent: paymentString })
       el(this.div, 'div', { className: 'gridCell', textContent: `${p.joined ? 1 : 0}` })
       el(this.div, 'div', { className: 'gridCell', textContent: `${p.ready ? 1 : 0}` })
+      el(this.div, 'div', { className: 'gridCell', textContent: `${p.step}` })
     })
   }
 }

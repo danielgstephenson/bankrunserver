@@ -66,8 +66,8 @@ export class Controls {
     const treat = summary.treatment
     el(this.paramsDiv, 'div', { className: `textBox`, textContent: `treatment ${treat.id}` })
     el(this.paramsDiv, 'div', { className: `textBox`, textContent: `pi: ${treat.pi}` })
-    el(this.paramsDiv, 'div', { className: `textBox`, textContent: `theta: ${treat.theta}` })
     el(this.paramsDiv, 'div', { className: `textBox`, textContent: `lambda: ${treat.lambda}` })
+    el(this.paramsDiv, 'div', { className: `textBox`, textContent: `theta: ${treat.theta}` })
     el(this.paramsDiv, 'div', { className: `textBox`, textContent: `RH: ${treat.RH}` })
     el(this.paramsDiv, 'div', { className: `textBox`, textContent: `D: ${treat.D}` })
     el(this.paramsDiv, 'div', { className: `textBox`, textContent: `RL: ${treat.RL}` })
