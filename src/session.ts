@@ -117,6 +117,7 @@ export class Session {
         const participant = this.participants.get(survey.id)
         if (participant == null) return
         participant.survey = survey.answers
+        participant.ready = true
         this.surveyWriter.write(participant)
       })
       socket.on('step', (id: string) => {
