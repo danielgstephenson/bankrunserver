@@ -20,7 +20,7 @@ export class Table {
     el(this.div, 'div', { className: 'gridCell header', textContent: 'step' })
 
     summary.participants.forEach(p => {
-      const paymentString = p.payment === 0 ? '' : p.payment.toFixed(2)
+      const paymentString = p.payment === 0 ? '' : p.payment.toFixed(0)
       el(this.div, 'div', { className: 'gridCell', textContent: `${p.id}` })
       el(this.div, 'div', { className: 'gridCell', textContent: paymentString })
       el(this.div, 'div', { className: 'gridCell', textContent: `${p.joined ? 1 : 0}` })

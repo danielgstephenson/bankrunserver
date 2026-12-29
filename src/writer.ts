@@ -4,6 +4,7 @@ import { dirname, join } from 'node:path'
 import type { Session } from './session.js'
 import { mean } from '../shared/math.js'
 import type { Participant } from './participant.js'
+import { bonus } from '../shared/parameters.js'
 
 export async function writeAtomic(dir: string, name: string, contents: string): Promise<string> {
   await mkdir(dir, { recursive: true })
@@ -102,7 +103,7 @@ export class PaymentWriter extends CsvWriter {
   }
   write(): void {
     this.session.participants.forEach(participant => {
-      participant.payment = mean(participant.payoffHistory)
+      participant.payment = Math.ceil(bonus + mean(participant.payoffHistory))
       const row = {
         date: this.session.dateString,
         id: participant.id,
